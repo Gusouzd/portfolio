@@ -36,10 +36,13 @@ const t = useTranslations(lang);
       ) : (
         <ul class="mt-4 grid gap-3 sm:grid-cols-2">
           {profile.certificates.map((cert: any) => (
-            <li class="reveal glass rounded-xl p-4">
+            <li class="reveal glass glow-hover rounded-xl p-4">
               <a href={cert.url} target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-[var(--color-cyan)] hover:underline">
                 {lang === 'pt' ? cert.title.pt : cert.title.en}
               </a>
+              <p class="mt-1 text-xs text-[var(--color-ink-muted)]">
+                {cert.issuer} · {lang === 'pt' ? cert.date.pt : cert.date.en}
+              </p>
             </li>
           ))}
         </ul>

@@ -137,7 +137,26 @@
       }
     }
   ],
-  "certificates": [],
+  "certificates": [
+    {
+      "title": { "pt": "SQL Impressionador", "en": "SQL Impressionador (Advanced SQL, 92h)" },
+      "issuer": "Hashtag Treinamentos",
+      "date": { "pt": "jun/2026", "en": "Jun 2026" },
+      "url": "/certificados/sql.pdf"
+    },
+    {
+      "title": { "pt": "Git e GitHub", "en": "Git and GitHub" },
+      "issuer": "Hashtag Treinamentos",
+      "date": { "pt": "jun/2026", "en": "Jun 2026" },
+      "url": "/certificados/git-github.pdf"
+    },
+    {
+      "title": { "pt": "Scrum Fundamentals Certified (SFC)", "en": "Scrum Fundamentals Certified (SFC)" },
+      "issuer": "SCRUMstudy",
+      "date": { "pt": "nov/2023", "en": "Nov 2023" },
+      "url": "/certificados/scrum.pdf"
+    }
+  ],
   "stack": {
     "languages": ["Python", "SQL"],
     "dataCloud": ["PostgreSQL", "BigQuery", "dbt", "pandas", "Google Cloud", "Jupyter"],
