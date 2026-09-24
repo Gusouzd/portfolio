@@ -5,6 +5,7 @@ Dados na Omnismart, rumo à Engenharia de Dados.
 
 ![Screenshot do site](docs/screenshot.png)
 
+**🔗 Repositório:** https://github.com/Gusouzd/portfolio
 **🔗 Site:** _[adicionar link após o deploy na Vercel]_
 **🔗 LinkedIn:** https://www.linkedin.com/in/gustavorafael09/
 **🔗 GitHub:** https://github.com/Gusouzd
