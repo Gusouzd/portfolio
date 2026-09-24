@@ -1,0 +1,91 @@
+---
+import { useTranslations, localizePath } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import profile from '../data/profile.json';
+
+interface Props {
+  lang: Lang;
+  path: string; // current path without lang prefix, e.g. "/" or "/projetos/slug"
+}
+
+const { lang, path } = Astro.props;
+const t = useTranslations(lang);
+const home = localizePath('/', lang);
+
+const navItems = [
+  { href: `${home}#sobre`, label: t('nav.about') },
+  { href: `${home}#projetos`, label: t('nav.projects') },
+  { href: `${home}#experiencia`, label: t('nav.experience') },
+  { href: `${home}#stack`, label: t('nav.stack') },
+  { href: `${home}#formacao`, label: t('nav.education') },
+  { href: `${home}#contato`, label: t('nav.contact') },
+];
+
+const otherLang = lang === 'pt' ? 'en' : 'pt';
+const otherLangHref = lang === 'pt' ? `/en${path}` : path.replace(/^\/en/, '') || '/';
+---
+
+<header class="sticky top-0 z-50 glass">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    <a href={home} class="font-display text-lg font-semibold gradient-text">
+      {profile.initials} — {profile.name}
+    </a>
+
+    <ul class="hidden items-center gap-6 text-sm text-[var(--color-ink-muted)] md:flex">
+      {navItems.map((item) => (
+        <li><a href={item.href} class="transition-colors hover:text-[var(--color-cyan)]">{item.label}</a></li>
+      ))}
+    </ul>
+
+    <div class="flex items-center gap-3">
+      <a
+        href={otherLangHref}
+        class="rounded-full border border-[var(--color-border)] px-3 py-1 text-xs font-medium text-[var(--color-ink-muted)] transition-colors hover:border-[var(--color-cyan)] hover:text-[var(--color-cyan)]"
+        aria-label="Switch language"
+      >
+        {lang === 'pt' ? 'PT | EN' : 'EN | PT'}
+      </a>
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Toggle color theme"
+        class="rounded-full border border-[var(--color-border)] p-2 transition-colors hover:border-[var(--color-cyan)]"
+      >
+        <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById('theme-toggle');
+    var sun = document.getElementById('icon-sun');
+    var moon = document.getElementById('icon-moon');
+
+    function sync() {
+      var theme = document.documentElement.getAttribute('data-theme') || 'dark';
+      if (sun && moon) {
+        sun.classList.toggle('hidden', theme !== 'light');
+        moon.classList.toggle('hidden', theme === 'light');
+      }
+    }
+
+    sync();
+
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme') || 'dark';
+        var next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    }
+  })();
+</script>

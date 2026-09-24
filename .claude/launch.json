@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "astro-dev",
+      "runtimeExecutable": "C:\\Users\\Gustavo Souza\\Desktop\\portfolio\\dev-server.cmd",
+      "runtimeArgs": [],
+      "port": 4321
+    }
+  ]
+}

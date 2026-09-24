@@ -1,0 +1,8 @@
+Coloque aqui a sua foto de perfil com o nome exato:
+
+  foto.jpg
+
+(pode ser .jpg ou .png — se usar .png, ajuste o campo "photo"
+em src/data/profile.json para "/profile/foto.png")
+
+Recomendado: imagem quadrada, pelo menos 400x400px.

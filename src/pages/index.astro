@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Stats from '../components/Stats.astro';
+import Projects from '../components/Projects.astro';
+import Experience from '../components/Experience.astro';
+import Stack from '../components/Stack.astro';
+import Education from '../components/Education.astro';
+import Contact from '../components/Contact.astro';
+import profile from '../data/profile.json';
+
+const lang = 'pt' as const;
+const title = `${profile.name} — ${profile.role.pt} | Portfólio`;
+const description = profile.bio.pt.slice(0, 155);
+---
+
+<BaseLayout title={title} description={description} lang={lang} path="/">
+  <Hero lang={lang} />
+  <About lang={lang} />
+  <Stats lang={lang} />
+  <Projects lang={lang} />
+  <Experience lang={lang} />
+  <Stack lang={lang} />
+  <Education lang={lang} />
+  <Contact lang={lang} />
+</BaseLayout>

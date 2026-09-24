@@ -1,0 +1,49 @@
+---
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import profile from '../data/profile.json';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="formacao" class="px-6 py-20">
+  <div class="mx-auto max-w-4xl">
+    <h2 class="reveal font-display text-2xl font-semibold sm:text-3xl">{t('education.title')}</h2>
+
+    <div class="mt-8 grid gap-6 sm:grid-cols-2">
+      {profile.education.map((edu) => {
+        const degree = lang === 'pt' ? edu.degree.pt : edu.degree.en;
+        const period = lang === 'pt' ? edu.period.pt : edu.period.en;
+        return (
+          <div class="reveal glass glow-hover rounded-2xl p-6">
+            <h3 class="font-display text-base font-semibold">{degree}</h3>
+            <p class="mt-1 text-sm text-[var(--color-cyan)]">{edu.institution}</p>
+            <p class="mt-1 text-sm text-[var(--color-ink-muted)]">{period}</p>
+          </div>
+        );
+      })}
+    </div>
+
+    <div class="mt-10">
+      <h3 class="reveal font-display text-lg font-semibold">{t('education.certificates')}</h3>
+      {profile.certificates.length === 0 ? (
+        <p class="reveal mt-3 text-sm text-[var(--color-ink-muted)]">{t('education.noCertificates')}</p>
+      ) : (
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+          {profile.certificates.map((cert: any) => (
+            <li class="reveal glass rounded-xl p-4">
+              <a href={cert.url} target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-[var(--color-cyan)] hover:underline">
+                {lang === 'pt' ? cert.title.pt : cert.title.en}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </div>
+</section>

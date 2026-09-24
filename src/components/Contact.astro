@@ -1,0 +1,65 @@
+---
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import profile from '../data/profile.json';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="contato" class="px-6 py-20">
+  <div class="mx-auto max-w-2xl text-center">
+    <h2 class="reveal font-display text-2xl font-semibold sm:text-3xl">{t('contact.title')}</h2>
+
+    <div class="reveal mt-8 flex flex-wrap items-center justify-center gap-4">
+      <button
+        id="copy-email-btn"
+        type="button"
+        data-email={profile.email}
+        class="glow-hover rounded-full border border-[var(--color-border)] px-5 py-2.5 text-sm font-medium"
+      >
+        {profile.email}
+      </button>
+      <a href={profile.social.linkedin} target="_blank" rel="noopener noreferrer" class="glow-hover rounded-full border border-[var(--color-border)] px-5 py-2.5 text-sm font-medium">
+        LinkedIn
+      </a>
+      <a href={profile.social.github} target="_blank" rel="noopener noreferrer" class="glow-hover rounded-full border border-[var(--color-border)] px-5 py-2.5 text-sm font-medium">
+        GitHub
+      </a>
+      <a href={profile.cvUrl} download class="glow-hover rounded-full bg-gradient-to-r from-[var(--color-cyan)] to-[var(--color-violet)] px-5 py-2.5 text-sm font-semibold text-[#0b1220]">
+        {t('contact.cv')}
+      </a>
+    </div>
+
+    <p id="copy-feedback" class="mt-3 h-5 text-sm text-[var(--color-cyan)] opacity-0 transition-opacity" aria-live="polite"></p>
+  </div>
+</section>
+
+<script define:vars={{ copiedLabel: t('contact.copied') }}>
+  (function () {
+    var btn = document.getElementById('copy-email-btn');
+    var feedback = document.getElementById('copy-feedback');
+    if (!btn || !feedback) return;
+
+    btn.addEventListener('click', async function () {
+      var email = btn.getAttribute('data-email') || '';
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch (e) {
+        var input = document.createElement('input');
+        input.value = email;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+      }
+      feedback.textContent = copiedLabel;
+      feedback.style.opacity = '1';
+      setTimeout(function () { feedback.style.opacity = '0'; }, 2000);
+    });
+  })();
+</script>

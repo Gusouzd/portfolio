@@ -1,0 +1,60 @@
+---
+import { useTranslations, localizePath } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  lang: Lang;
+}
+
+const { project, lang } = Astro.props;
+const t = useTranslations(lang);
+const data = project.data;
+const title = lang === 'pt' ? data.title.pt : data.title.en;
+const summary = lang === 'pt' ? data.summary.pt : data.summary.en;
+const isCaseStudy = !data.repoUrl && !data.demoUrl;
+const detailsHref = localizePath(`/projetos/${project.id}`, lang);
+---
+
+<article
+  class="reveal glass glow-hover flex flex-col rounded-2xl p-6"
+  data-stack={data.stack.join(',').toLowerCase()}
+>
+  {data.coverImage && (
+    <img
+      src={data.coverImage}
+      alt={title}
+      width="640"
+      height="360"
+      loading="lazy"
+      class="mb-4 aspect-video w-full rounded-xl border border-[var(--color-border)] object-cover"
+      onerror="this.style.display='none'"
+    />
+  )}
+
+  <h3 class="font-display text-lg font-semibold">{title}</h3>
+  <p class="mt-2 flex-1 text-sm text-[var(--color-ink-muted)]">{summary}</p>
+
+  <div class="mt-4 flex flex-wrap gap-2">
+    {data.stack.map((tech) => (
+      <span class="rounded-full border border-[var(--color-border)] px-2.5 py-0.5 font-mono text-xs text-[var(--color-ink-muted)]">
+        {tech}
+      </span>
+    ))}
+  </div>
+
+  <div class="mt-5 flex items-center gap-4 text-sm font-medium">
+    <a href={detailsHref} class="text-[var(--color-cyan)] hover:underline">{t('projects.viewDetails')} →</a>
+    {data.repoUrl && (
+      <a href={data.repoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--color-ink-muted)] hover:text-[var(--color-cyan)]">
+        {t('projects.viewCode')}
+      </a>
+    )}
+    {isCaseStudy && (
+      <span class="ml-auto rounded-full bg-[var(--color-violet)]/15 px-2.5 py-0.5 text-xs text-[var(--color-violet)]">
+        {t('projects.caseStudy')}
+      </span>
+    )}
+  </div>
+</article>

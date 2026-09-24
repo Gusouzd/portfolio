@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const allProjects = await getCollection('projects');
+const featured = allProjects
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+const legacy = allProjects
+  .filter((p) => !p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const stackSet = new Set<string>();
+featured.forEach((p) => p.data.stack.forEach((s) => stackSet.add(s)));
+const stacks = Array.from(stackSet).sort();
+---
+
+<section id="projetos" class="px-6 py-20">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="reveal font-display text-2xl font-semibold sm:text-3xl">{t('projects.title')}</h2>
+
+    <div class="mt-6 flex flex-wrap gap-2" id="stack-filters">
+      <button type="button" data-filter="all" class="filter-btn is-active rounded-full border border-[var(--color-cyan)] bg-[var(--color-cyan)]/10 px-3 py-1 text-xs font-medium text-[var(--color-cyan)]">
+        {t('projects.filterAll')}
+      </button>
+      {stacks.map((s) => (
+        <button type="button" data-filter={s.toLowerCase()} class="filter-btn rounded-full border border-[var(--color-border)] px-3 py-1 text-xs font-medium text-[var(--color-ink-muted)] hover:border-[var(--color-cyan)]">
+          {s}
+        </button>
+      ))}
+    </div>
+
+    <div id="project-grid" class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {featured.map((project) => (
+        <ProjectCard project={project} lang={lang} />
+      ))}
+    </div>
+
+    {legacy.length > 0 && (
+      <div class="mt-16">
+        <h3 class="reveal font-display text-xl font-semibold text-[var(--color-ink-muted)]">{t('projects.legacyTitle')}</h3>
+        <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {legacy.map((project) => (
+            <ProjectCard project={project} lang={lang} />
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var buttons = document.querySelectorAll('#stack-filters .filter-btn');
+    var cards = document.querySelectorAll('#project-grid article');
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        buttons.forEach(function (b) {
+          b.classList.remove('is-active', 'border-[var(--color-cyan)]', 'bg-[var(--color-cyan)]/10', 'text-[var(--color-cyan)]');
+          b.classList.add('border-[var(--color-border)]', 'text-[var(--color-ink-muted)]');
+        });
+        btn.classList.add('is-active', 'border-[var(--color-cyan)]', 'bg-[var(--color-cyan)]/10', 'text-[var(--color-cyan)]');
+        btn.classList.remove('border-[var(--color-border)]', 'text-[var(--color-ink-muted)]');
+
+        var filter = btn.getAttribute('data-filter');
+        cards.forEach(function (card) {
+          if (filter === 'all') {
+            card.style.display = '';
+            return;
+          }
+          var stackAttr = card.getAttribute('data-stack') || '';
+          card.style.display = stackAttr.indexOf(filter) !== -1 ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>

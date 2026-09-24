@@ -1,0 +1,11 @@
+Coloque aqui seus certificados em PDF (ex: certificado-pucpr.pdf).
+
+Depois, adicione cada um na lista "certificates" em src/data/profile.json,
+seguindo este formato:
+
+{
+  "title": { "pt": "Nome do certificado", "en": "Certificate name" },
+  "url": "/certificados/certificado-pucpr.pdf"
+}
+
+Veja o guia completo em COMO-EDITAR.md.

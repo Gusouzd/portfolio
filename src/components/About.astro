@@ -1,0 +1,34 @@
+---
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import profile from '../data/profile.json';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const bio = lang === 'pt' ? profile.bio.pt : profile.bio.en;
+---
+
+<section id="sobre" class="px-6 py-20">
+  <div class="mx-auto grid max-w-5xl gap-10 md:grid-cols-[220px_1fr] md:items-start">
+    <div class="reveal flex justify-center md:justify-start">
+      <img
+        src={profile.photo}
+        alt={profile.name}
+        width="200"
+        height="200"
+        loading="lazy"
+        class="glow-hover h-44 w-44 rounded-2xl border border-[var(--color-border)] object-cover"
+        onerror="this.style.display='none'"
+      />
+    </div>
+    <div class="reveal">
+      <h2 class="font-display text-2xl font-semibold sm:text-3xl">{t('about.title')}</h2>
+      <p class="mt-2 text-sm font-medium text-[var(--color-cyan)]">{t('about.storyTitle')}</p>
+      <p class="mt-4 max-w-2xl leading-relaxed text-[var(--color-ink-muted)]">{bio}</p>
+    </div>
+  </div>
+</section>

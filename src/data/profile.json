@@ -1,0 +1,147 @@
+{
+  "name": "Gustavo Rafael",
+  "initials": "GR",
+  "email": "gurafael@hotmail.com.br",
+  "location": "São Paulo, SP",
+  "photo": "/profile/foto.jpg",
+  "cvUrl": "/cv/gustavo-rafael-cv.pdf",
+  "social": {
+    "linkedin": "https://www.linkedin.com/in/gustavorafael09/",
+    "github": "https://github.com/Gusouzd"
+  },
+  "role": {
+    "pt": "Analista de Migração & Dados",
+    "en": "Data Migration Analyst"
+  },
+  "company": "Omnismart",
+  "tagline": {
+    "pt": [
+      "Transformo migrações complexas em dados confiáveis.",
+      "Do PABX legado a dashboards estratégicos.",
+      "Crescendo rumo à Engenharia de Dados."
+    ],
+    "en": [
+      "Turning complex migrations into reliable data.",
+      "From legacy PABX to strategic dashboards.",
+      "Growing towards Data Engineering."
+    ]
+  },
+  "badge": {
+    "pt": "Aberto a oportunidades em Dados",
+    "en": "Open to opportunities in Data"
+  },
+  "bio": {
+    "pt": "Analista de Migração & Dados na Omnismart, remoto em São Paulo/SP. Comecei no Suporte N1, evoluí para o Suporte N2 e hoje lidero o processo de migração de clientes do PABX legado para uma nova plataforma — do levantamento de requisitos até a virada de chave. No caminho, construí um sistema interno de controle de migrações com PostgreSQL, Python e Streamlit, e passei a transformar dados operacionais em dashboards estratégicos no Power BI. Formado em Ciência da Computação e cursando pós-graduação em Big Data & Inteligência Analítica, meu objetivo é crescer em Engenharia de Dados.",
+    "en": "Data Migration Analyst at Omnismart, remote from São Paulo, Brazil. I started in Tier 1 Support, grew into Tier 2, and now lead the process of migrating customers from a legacy PABX to a new platform — from requirements gathering to cutover. Along the way, I built an internal migration tracking system with PostgreSQL, Python and Streamlit, and started turning operational data into strategic Power BI dashboards. I hold a degree in Computer Science and I'm pursuing a postgraduate degree in Big Data & Analytics Intelligence, aiming to grow into Data Engineering."
+  },
+  "experience": [
+    {
+      "company": "Omnismart",
+      "role": {
+        "pt": "Analista de Migração & Dados",
+        "en": "Data Migration Analyst"
+      },
+      "period": {
+        "pt": "ago/2026 — atual",
+        "en": "Aug 2026 — present"
+      },
+      "location": {
+        "pt": "Remoto, São Paulo/SP",
+        "en": "Remote, São Paulo, Brazil"
+      },
+      "highlights": {
+        "pt": [
+          "Responsável pelo processo completo de migração de clientes do PABX legado para a nova plataforma, do levantamento de requisitos até a virada de chave.",
+          "Configuração de ambientes VoIP (ramais, filas, URAs, troncos, DIDs, rotas, chatbots e pesquisas de satisfação) no novo PABX, garantindo continuidade e qualidade do serviço.",
+          "Construção de um sistema interno de controle de migrações com PostgreSQL, Python e Streamlit, permitindo rastreamento de etapas, métricas de qualidade e análise de gargalos por responsável.",
+          "Levantamento e metrificação de componentes migrados vs. existentes no ambiente antigo, identificando e eliminando configurações obsoletas dos ambientes dos clientes.",
+          "Desenvolvimento de dashboards em Power BI com os dados coletados, transformando o controle operacional em indicadores estratégicos para o acompanhamento das migrações."
+        ],
+        "en": [
+          "Responsible for the full customer migration process from the legacy PABX to the new platform, from requirements gathering through cutover.",
+          "Configured VoIP environments (extensions, queues, IVRs, trunks, DIDs, routes, chatbots and satisfaction surveys) on the new PABX, ensuring service continuity and quality.",
+          "Built an internal migration tracking system with PostgreSQL, Python and Streamlit, enabling step tracking, quality metrics and bottleneck analysis by owner.",
+          "Assessed and measured migrated vs. existing components in the legacy environment, identifying and removing obsolete configurations from customer environments.",
+          "Developed Power BI dashboards from the collected data, turning operational tracking into strategic indicators for migration follow-up."
+        ]
+      }
+    },
+    {
+      "company": "Omnismart",
+      "role": {
+        "pt": "Analista de Suporte N2",
+        "en": "Tier 2 Support Analyst"
+      },
+      "period": {
+        "pt": "set/2025 — ago/2026",
+        "en": "Sep 2025 — Aug 2026"
+      },
+      "location": {
+        "pt": "Remoto, São Paulo/SP",
+        "en": "Remote, São Paulo, Brazil"
+      },
+      "highlights": {
+        "pt": [
+          "Atuação em chamados técnicos de maior complexidade, com foco em VoIP e infraestrutura de PABX."
+        ],
+        "en": [
+          "Handled higher-complexity technical tickets, focused on VoIP and PABX infrastructure."
+        ]
+      }
+    },
+    {
+      "company": "Omnismart",
+      "role": {
+        "pt": "Analista de Suporte N1",
+        "en": "Tier 1 Support Analyst"
+      },
+      "period": {
+        "pt": "abr/2025 — set/2025",
+        "en": "Apr 2025 — Sep 2025"
+      },
+      "location": {
+        "pt": "Remoto, São Paulo/SP",
+        "en": "Remote, São Paulo, Brazil"
+      },
+      "highlights": {
+        "pt": [
+          "Primeiro atendimento e triagem de chamados de suporte, iniciando a trajetória na Omnismart."
+        ],
+        "en": [
+          "First-line support and ticket triage, starting the journey at Omnismart."
+        ]
+      }
+    }
+  ],
+  "education": [
+    {
+      "institution": "Anhembi Morumbi",
+      "degree": {
+        "pt": "Bacharelado em Ciência da Computação",
+        "en": "B.Sc. in Computer Science"
+      },
+      "period": {
+        "pt": "Concluído em dez/2025",
+        "en": "Completed Dec 2025"
+      }
+    },
+    {
+      "institution": "PUCPR",
+      "degree": {
+        "pt": "Pós-graduação em Big Data & Inteligência Analítica",
+        "en": "Postgraduate in Big Data & Analytics Intelligence"
+      },
+      "period": {
+        "pt": "Em andamento",
+        "en": "In progress"
+      }
+    }
+  ],
+  "certificates": [],
+  "stack": {
+    "languages": ["Python", "SQL"],
+    "dataCloud": ["PostgreSQL", "BigQuery", "dbt", "pandas", "Google Cloud", "Jupyter"],
+    "bi": ["Power BI", "Streamlit"],
+    "tools": ["GitHub Actions", "Git", "Linux", "VoIP/PABX"]
+  }
+}

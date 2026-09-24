@@ -1,0 +1,8 @@
+Coloque aqui as imagens de capa dos projetos (ex: bcb-indicadores-pipeline.png).
+
+Depois, referencie o caminho no campo "coverImage" do arquivo .md
+do projeto em src/content/projects/. Se o campo for removido ou
+deixado em branco, o card do projeto aparece sem imagem de capa
+(sem quebrar o build).
+
+Tamanho recomendado: 1280x720px (16:9).

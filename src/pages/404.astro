@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { useTranslations, localizePath } from '../i18n/utils';
+
+const lang = 'pt' as const;
+const t = useTranslations(lang);
+---
+
+<BaseLayout title={`${t('404.title')} | Portfólio`} description={t('404.description')} lang={lang} path="/404">
+  <section class="flex min-h-[70vh] flex-col items-center justify-center px-6 text-center">
+    <p class="font-display text-6xl font-bold gradient-text">404</p>
+    <h1 class="mt-4 font-display text-2xl font-semibold">{t('404.title')}</h1>
+    <p class="mt-2 max-w-md text-[var(--color-ink-muted)]">{t('404.description')}</p>
+    <a
+      href={localizePath('/', lang)}
+      class="glow-hover mt-8 rounded-full bg-gradient-to-r from-[var(--color-cyan)] to-[var(--color-violet)] px-6 py-3 text-sm font-semibold text-[#0b1220]"
+    >
+      {t('404.back')}
+    </a>
+  </section>
+</BaseLayout>
