@@ -42,18 +42,32 @@ número em `order` (quanto menor, mais para o início aparece).
 
 ---
 
-## 2. Editar bio, experiência, stack e certificados
+Campos novos de cada projeto (veja o `_TEMPLATE.md`):
+
+- `plain`: explicação "em palavras simples" para quem não é técnico.
+- `metrics`: até 4 números de destaque (`value` + `label`).
+- `status`: `"concluido"` ou `"em-andamento"`.
+
+---
+
+## 2. Editar bio, experiência, habilidades e certificados
 
 Tudo isso fica em um único arquivo: `src/data/profile.json`.
 
+- **Frase de apresentação**: campo `"headline"` (aparece no topo da home).
+- **"Em 30 segundos"**: campo `"summary"` (3 cartões com título e texto).
+- **Objetivo**: campo `"goal"`.
+- **Habilidades**: lista `"skills"`, dividida em grupos (modelagem,
+  linguagens, pipelines, nuvem, BI, métodos). Cada item pode ter `level`
+  (`advanced`, `strong` ou `basic`) e `aliases` (nomes alternativos usados
+  nos projetos). O ponto preenchido no site indica "usei em um projeto"; o
+  vazio, "estudei". Isso é calculado sozinho a partir da `stack` dos projetos.
 - **Bio**: campo `"bio"` (tem `"pt"` e `"en"`).
 - **Experiência**: lista `"experience"`. Cada item tem `company`, `role`,
   `period`, `location` e `highlights` (lista de frases). Para adicionar um
   cargo novo, copie um bloco `{ ... }` inteiro dentro dos colchetes `[ ]`
   e ajuste os textos.
 - **Formação**: lista `"education"`, mesmo formato.
-- **Stack**: objeto `"stack"`, dividido em `languages`, `dataCloud`, `bi`
-  e `tools`. Basta adicionar ou remover itens dentro das listas.
 - **Certificados**: lista `"certificates"` (vazia por padrão: `[]`).
   Para adicionar um certificado:
   ```json
@@ -68,6 +82,16 @@ Tudo isso fica em um único arquivo: `src/data/profile.json`.
 vírgulas `,` e chaves `{ }` / colchetes `[ ]` exatamente como estão. Se o
 site não publicar depois de uma edição aqui, é provável que falte ou
 sobre uma vírgula — volte e confira.
+
+---
+
+## 2.1 Seção "Dados em ação" (painéis)
+
+- Indicadores do Banco Central: atualizados sozinhos. A cada deploy o site
+  busca os números na API do BCB (`src/data/bcb-snapshot.json`), e o
+  navegador do visitante atualiza ao vivo. Não precisa editar nada.
+- Painéis do Olist e da Rotina: números em `src/data/dashboards.json`.
+  Atualize ali quando o projeto evoluir (ex: novo ticket concluído).
 
 ---
 

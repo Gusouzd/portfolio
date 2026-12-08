@@ -23,9 +23,25 @@ summary:
   pt: "Resumo curto do que o projeto faz e por que importa."
   en: "Short summary of what the project does and why it matters."
 
-# Caminho da imagem de capa dentro da pasta /public. Deixe em branco
-# (ou remova a linha) se ainda não tiver uma imagem.
-coverImage: "/projects/meu-projeto-capa.png"
+# "Em palavras simples": explicação sem jargão, para recrutadores não
+# técnicos. Aparece em destaque no card e na página do projeto.
+plain:
+  pt: "Explique o projeto como se fosse para alguém de fora da área de dados."
+  en: "Explain the project as if for someone outside the data field."
+
+# Até 4 números de destaque (aparecem em cartões no projeto).
+metrics:
+  - value: "100+"
+    label:
+      pt: "o que esse número representa"
+      en: "what this number represents"
+
+# "concluido" ou "em-andamento" (mostra um selo no card).
+status: "concluido"
+
+# Imagem de capa (opcional). Caminho dentro da pasta /public. Remova a
+# linha se não tiver imagem — o arquivo precisa existir.
+# coverImage: "/projects/meu-projeto-capa.png"
 
 # Qual problema esse projeto resolve? Pense do ponto de vista do usuário
 # ou da empresa, não da tecnologia.

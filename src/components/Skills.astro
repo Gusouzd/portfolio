@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import { useTranslations, pick } from '../i18n/utils';
+import type { Lang, UiKey } from '../i18n/ui';
+import profile from '../data/profile.json';
+import SectionHeader from './SectionHeader.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Descobre em quais projetos cada tecnologia aparece (compara com o campo "stack" de cada projeto).
+const projects = await getCollection('projects');
+const projectStacks = projects.map((p) => ({
+  title: pick(p.data.title, lang),
+  stack: new Set(p.data.stack.map((s) => s.toLowerCase())),
+}));
+
+type Skill = { name: string; en?: string; level?: string; aliases?: string[] };
+
+function usedIn(skill: Skill): string[] {
+  const keys = [skill.name, ...(skill.aliases ?? [])].map((k) => k.toLowerCase());
+  return projectStacks.filter((p) => keys.some((k) => p.stack.has(k))).map((p) => p.title);
+}
+
+const groups = profile.skills.map((g) => ({
+  title: pick(g.title, lang),
+  items: (g.items as Skill[]).map((s) => ({
+    label: lang === 'en' && s.en ? s.en : s.name,
+    level: s.level ? t(`skills.level.${s.level}` as UiKey) : null,
+    projects: usedIn(s),
+  })),
+}));
+---
+
+<section id="habilidades" class="px-6 py-20">
+  <div class="mx-auto max-w-6xl">
+    <SectionHeader eyebrow={`// ${t('nav.skills').toLowerCase()}`} title={t('skills.title')} subtitle={t('skills.subtitle')} />
+
+    <div class="reveal mb-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-[var(--color-ink-muted)]">
+      <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-gradient-to-br from-[var(--color-cyan)] to-[var(--color-violet)]"></span>{t('skills.legendUsed')}</span>
+      <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full border border-[var(--color-ink-muted)]"></span>{t('skills.legendStudied')}</span>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {groups.map((group, gi) => (
+        <article class="reveal glass rounded-3xl p-6" style={`transition-delay:${(gi % 3) * 80}ms`}>
+          <h3 class="font-display text-base font-semibold text-[var(--color-cyan)]">{group.title}</h3>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {group.items.map((item) => {
+              const used = item.projects.length > 0;
+              return (
+                <li
+                  class:list={['chip !text-[0.8rem]', used ? '!border-[var(--color-cyan)]/45 !text-[var(--color-ink)]' : '']}
+                  title={used ? `${t('skills.usedIn')}: ${item.projects.join(', ')}` : undefined}
+                >
+                  <span
+                    class:list={['h-2 w-2 rounded-full', used ? 'bg-gradient-to-br from-[var(--color-cyan)] to-[var(--color-violet)]' : 'border border-[var(--color-ink-muted)]']}
+                    aria-hidden="true"
+                  ></span>
+                  {item.label}
+                  {item.level && <span class="rounded-full bg-[var(--color-violet)]/15 px-1.5 text-[10px] font-semibold uppercase tracking-wide text-[var(--color-violet)]">{item.level}</span>}
+                </li>
+              );
+            })}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

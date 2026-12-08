@@ -7,11 +7,14 @@ summary:
   pt: "Sistema interno construído na Omnismart para rastrear e medir a qualidade das migrações de clientes para o novo PABX."
   en: "Internal system built at Omnismart to track and measure the quality of customer migrations to the new PABX."
 
-coverImage: "/projects/controle-migracoes-omnismart.png"
+
+plain:
+  pt: "Meu trabalho na Omnismart é levar clientes de um sistema telefônico antigo para um novo, sem a empresa deles parar. Criei um sistema para acompanhar cada migração passo a passo e painéis que mostram onde estão os gargalos e quem precisa de apoio."
+  en: "My job at Omnismart is to move customers from an old phone system to a new one without their business stopping. I built a system to track every migration step by step, and dashboards that show where the bottlenecks are and who needs support."
 
 problem:
-  pt: "A migração de centenas de clientes do PABX legado para a nova plataforma envolvia múltiplas etapas e responsáveis, sem visibilidade centralizada de progresso, gargalos ou qualidade das entregas."
-  en: "Migrating hundreds of customers from the legacy PABX to the new platform involved multiple steps and owners, with no centralized visibility into progress, bottlenecks, or delivery quality."
+  pt: "A migração de clientes do PABX legado para a nova plataforma envolvia múltiplas etapas e responsáveis, sem visibilidade centralizada de progresso, gargalos ou qualidade das entregas."
+  en: "Migrating customers from the legacy PABX to the new platform involved multiple steps and owners, with no centralized visibility into progress, bottlenecks, or delivery quality."
 
 solution:
   pt: "Sistema interno com PostgreSQL, Python e Streamlit para rastrear cada etapa da migração, medir métricas de qualidade e analisar gargalos por responsável. Os dados coletados alimentam dashboards em Power BI, transformando controle operacional em indicadores estratégicos."
@@ -32,14 +35,15 @@ stack:
   - "Python"
   - "Streamlit"
   - "Power BI"
+  - "VoIP/PABX"
 
 featured: true
-order: 3
+order: 4
 date: 2026-06-01
 
 architectureNote:
-  pt: "Etapas de migração → App Streamlit + PostgreSQL (registro e métricas) → Power BI (indicadores estratégicos)"
-  en: "Migration steps → Streamlit app + PostgreSQL (tracking and metrics) → Power BI (strategic indicators)"
+  pt: "Etapas da migração → App Streamlit + PostgreSQL (registro e métricas) → Power BI (indicadores)"
+  en: "Migration steps → Streamlit app + PostgreSQL (tracking and metrics) → Power BI (indicators)"
 ---
 
 Projeto profissional interno da Omnismart, sem link público de repositório — apresentado aqui como estudo de caso.

@@ -1,0 +1,40 @@
+---
+import { pick } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import profile from '../data/profile.json';
+import SectionHeader from './SectionHeader.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { summary } = profile;
+
+const icons: Record<string, string> = {
+  database:
+    '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+  users:
+    '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.6.2 4.5 2 4.5 5.8"/>',
+  target:
+    '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',
+};
+---
+
+<section id="resumo" class="px-6 py-16">
+  <div class="mx-auto max-w-6xl">
+    <SectionHeader eyebrow="// resumo" title={pick(summary.title, lang)} subtitle={pick(summary.subtitle, lang)} />
+
+    <div class="grid gap-5 md:grid-cols-3">
+      {summary.cards.map((card, i) => (
+        <article class="reveal glass glow-hover rounded-3xl p-6" style={`transition-delay:${i * 80}ms`}>
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--color-cyan)] to-[var(--color-violet)] text-[var(--on-accent)]">
+            <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[card.icon]} />
+          </span>
+          <h3 class="mt-5 font-display text-xl font-semibold">{pick(card.title, lang)}</h3>
+          <p class="mt-2 leading-relaxed text-[var(--color-ink-muted)]">{pick(card.text, lang)}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

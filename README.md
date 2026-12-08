@@ -1,7 +1,8 @@
 # Gustavo Rafael — Portfólio
 
 Site de portfólio pessoal de **Gustavo Rafael**, Analista de Migração &
-Dados na Omnismart, rumo à Engenharia de Dados.
+Dados na Omnismart, rumo à Engenharia de Dados. Pensado para ser
+**visual e fácil de entender**, inclusive por recrutadores não técnicos.
 
 ![Screenshot do site](docs/screenshot.png)
 
@@ -10,30 +11,33 @@ Dados na Omnismart, rumo à Engenharia de Dados.
 **🔗 LinkedIn:** https://www.linkedin.com/in/gustavorafael09/
 **🔗 GitHub:** https://github.com/Gusouzd
 
+## O que o site tem
+
+- 👋 **Hero** com foto, frase de apresentação e contadores animados
+- ⏱️ **"Em 30 segundos"**: resumo em linguagem simples, sem jargão
+- 🚀 **Projetos** com explicação "em palavras simples", números de destaque,
+  fluxo visual e filtro por tecnologia
+- 📊 **Dados em ação**: painéis com gráficos reais
+  - Indicadores do Banco Central (SELIC, IPCA, dólar) com atualização **ao vivo**
+  - Pagamentos do Olist (meios de pagamento, parcelamento)
+  - Quadro de tickets da Rotina de Engenharia de Dados
+- 🧭 **Trajetória**: N1 → N2 → Migração → Engenharia de Dados
+- 🧠 **Habilidades** agrupadas, marcando o que foi usado em projeto e o que foi estudado
+- 🎓 **Formação** e certificados
+- 🌗 Tema escuro (padrão) e claro · 🇧🇷 🇺🇸 PT e EN (`/` e `/en/`)
+- ♿ Acessível (teclado, contraste AA, `prefers-reduced-motion`) · 🔎 SEO completo
+  (sitemap, Open Graph, JSON-LD)
+
 ## Stack
 
 - [Astro](https://astro.build) — site estático, rápido e com ótimo SEO
-- [Tailwind CSS v4](https://tailwindcss.com) — estilização utilitária
-- TypeScript
+- [Tailwind CSS v4](https://tailwindcss.com) + TypeScript
 - Content Collections (schema validado com [zod](https://zod.dev))
+- Gráficos em SVG escritos à mão (sem biblioteca de gráficos)
 - Deploy na [Vercel](https://vercel.com)
 
-Sem backend, sem banco de dados, sem serviços pagos — tudo estático.
-
-## Funcionalidades
-
-- 🌗 Tema escuro (padrão) e claro
-- 🇧🇷 🇺🇸 Português e inglês (`/` e `/en/`), com `hreflang` correto
-- 📄 Conteúdo separado do código: projetos em Markdown, perfil em JSON
-- ✅ Build falha com mensagem clara se um projeto tiver um campo obrigatório
-  faltando
-- 📊 Contadores animados calculados a partir do conteúdo
-- 🔍 Filtro de projetos por tecnologia
-- 🖼️ Página de estudo de caso por projeto, com diagrama de arquitetura
-  gerado automaticamente a partir de um texto simples
-- ♿ Acessível: navegação por teclado, contraste AA, respeita
-  `prefers-reduced-motion`
-- 🔎 SEO: sitemap, robots.txt, Open Graph, Twitter Card, JSON-LD `Person`
+Sem backend nem banco de dados — tudo estático. Os indicadores do BCB são
+baixados no build (`scripts/bcb-snapshot.mjs`) e atualizados no navegador.
 
 ## Rodando localmente
 
@@ -47,7 +51,7 @@ npm run dev
 Acesse `http://localhost:4321`.
 
 ```bash
-npm run build   # build de produção em /dist
+npm run build   # build de produção em /dist (atualiza o snapshot do BCB)
 npm run preview # serve o build de produção localmente
 ```
 
@@ -55,28 +59,28 @@ npm run preview # serve o build de produção localmente
 
 ```
 src/
-├── content/projects/   # um arquivo .md por projeto (conteúdo editável)
-├── data/profile.json   # perfil, experiência, formação, stack (PT/EN)
-├── i18n/                # dicionário de textos da interface (PT/EN)
-├── components/          # componentes Astro (Hero, Projects, Stack...)
-├── layouts/              # layout base (SEO, head, header, footer)
-└── pages/                # rotas: / , /en/ , /projetos/[slug], /en/projetos/[slug]
-public/
-├── cv/                  # currículo em PDF
-├── profile/             # foto de perfil
-├── certificados/        # certificados em PDF
-└── projects/             # imagens de capa dos projetos
+├── content/projects/   # um arquivo .md por projeto
+├── data/
+│   ├── profile.json       # perfil, resumo, habilidades, experiência, formação
+│   ├── dashboards.json    # números dos painéis (Olist, Rotina)
+│   └── bcb-snapshot.json  # gerado no build (API do Banco Central)
+├── lib/                # gráficos SVG e lógica dos indicadores do BCB
+├── i18n/               # textos da interface (PT/EN)
+├── components/         # Hero, Summary, Projects, Dashboards, Journey, Skills...
+├── layouts/            # layout base (SEO, head, header, footer)
+└── pages/              # / , /en/ , /projetos/[slug], /en/projetos/[slug]
+scripts/                # bcb-snapshot.mjs (roda antes do build)
+public/                 # CV, foto, certificados
 ```
 
 ## Editando o conteúdo
 
-Este projeto foi feito para ser editado **sem programar**, direto pelo
-site do GitHub. Veja o guia completo em [COMO-EDITAR.md](COMO-EDITAR.md).
+Feito para ser editado **sem programar**, direto pelo GitHub. Veja o guia
+em [COMO-EDITAR.md](COMO-EDITAR.md).
 
 ## Deploy
 
-O deploy é automático: todo push na branch `main` gera um novo deploy na
-Vercel.
+Todo push na branch `main` gera um novo deploy na Vercel.
 
 ---
 

@@ -7,6 +7,8 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "bcb": "node scripts/bcb-snapshot.mjs",
+    "prebuild": "node scripts/bcb-snapshot.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"

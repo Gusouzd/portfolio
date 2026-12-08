@@ -1,0 +1,41 @@
+---
+interface Props {
+  title: string;
+  subtitle: string;
+  tag: string; // texto monoespaçado na barra superior, ex: "bcb-indicadores-pipeline"
+  projectHref?: string;
+  openLabel: string;
+}
+
+const { title, subtitle, tag, projectHref, openLabel } = Astro.props;
+---
+
+<section class="reveal glass overflow-hidden rounded-3xl">
+  <div class="flex items-center gap-3 border-b border-[var(--color-border)] px-5 py-3">
+    <div class="flex gap-1.5" aria-hidden="true">
+      <span class="h-2.5 w-2.5 rounded-full bg-[var(--color-ink-muted)]/35"></span>
+      <span class="h-2.5 w-2.5 rounded-full bg-[var(--color-ink-muted)]/35"></span>
+      <span class="h-2.5 w-2.5 rounded-full bg-[var(--color-ink-muted)]/35"></span>
+    </div>
+    <span class="truncate font-mono text-xs text-[var(--color-ink-muted)]">{tag}</span>
+    <div class="ml-auto shrink-0"><slot name="status" /></div>
+  </div>
+
+  <div class="p-5 sm:p-7">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h3 class="font-display text-2xl font-semibold">{title}</h3>
+        <p class="mt-1 text-sm text-[var(--color-ink-muted)]">{subtitle}</p>
+      </div>
+      {projectHref && (
+        <a href={projectHref} class="text-sm font-semibold text-[var(--color-cyan)] hover:underline">{openLabel} →</a>
+      )}
+    </div>
+
+    <div class="mt-6"><slot /></div>
+
+    <div class="mt-6 border-t border-[var(--color-border)] pt-4 text-xs text-[var(--color-ink-muted)]">
+      <slot name="footer" />
+    </div>
+  </div>
+</section>

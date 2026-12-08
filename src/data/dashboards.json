@@ -1,0 +1,71 @@
+{
+  "olist": {
+    "source": "https://github.com/Gusouzd/olist-payments-analytics",
+    "methods": [
+      { "name": { "pt": "Cartão de crédito", "en": "Credit card" }, "ticket": 163.32, "installments": 3.51 },
+      { "name": { "pt": "Boleto", "en": "Boleto (bank slip)" }, "ticket": 145.03, "installments": 1.0 },
+      { "name": { "pt": "Cartão de débito", "en": "Debit card" }, "ticket": 142.57, "installments": 1.0 },
+      { "name": { "pt": "Voucher", "en": "Voucher" }, "ticket": 65.70, "installments": 1.0 }
+    ],
+    "mix": [
+      { "name": { "pt": "Cartão de crédito", "en": "Credit card" }, "share": 70, "label": "70%+", "color": "cyan" },
+      { "name": { "pt": "Boleto", "en": "Boleto (bank slip)" }, "share": 20, "label": "~20%", "color": "violet" },
+      { "name": { "pt": "Débito e voucher", "en": "Debit and voucher" }, "share": 10, "label": "<10%", "color": "muted" }
+    ],
+    "funFact": {
+      "value": "29",
+      "text": {
+        "pt": "vouchers diferentes num único pedido, um padrão típico de acúmulo de créditos corporativos.",
+        "en": "different vouchers in a single order, a pattern typical of accumulated corporate credits."
+      }
+    }
+  },
+  "rotina": {
+    "source": "https://github.com/Gusouzd/rotina-engenharia-dados",
+    "updatedAt": "2026-11-20",
+    "board": [
+      { "column": { "pt": "Backlog", "en": "Backlog" }, "tickets": [] },
+      { "column": { "pt": "Em andamento", "en": "In progress" }, "tickets": [] },
+      {
+        "column": { "pt": "Em revisão", "en": "In review" },
+        "tickets": [
+          {
+            "id": "DE-001",
+            "title": { "pt": "Feriados nacionais (BrasilAPI) para o PostgreSQL", "en": "National holidays (BrasilAPI) into PostgreSQL" },
+            "level": { "pt": "Júnior", "en": "Junior" },
+            "sla": "20/11"
+          }
+        ]
+      },
+      { "column": { "pt": "Concluído", "en": "Done" }, "tickets": [] }
+    ],
+    "timeline": [
+      {
+        "date": "16/11",
+        "title": { "pt": "Ticket aberto", "en": "Ticket opened" },
+        "text": { "pt": "Contexto de negócio, 9 critérios de aceite e prazo até 20/11.", "en": "Business context, 9 acceptance criteria and a deadline of 11/20." }
+      },
+      {
+        "date": "20/11",
+        "title": { "pt": "Revisão 1: ajustes pedidos", "en": "Review 1: changes requested" },
+        "text": { "pt": "4 ajustes obrigatórios e 3 recomendados. Testes passando (4/4) e 42 linhas conferidas.", "en": "4 mandatory and 3 recommended changes. Tests passing (4/4) and 42 rows verified." }
+      },
+      {
+        "date": "20/11",
+        "title": { "pt": "Revisão 2: quase aprovado", "en": "Review 2: almost approved" },
+        "text": { "pt": "Os 7 pontos foram corrigidos. Restam 2 pendências pequenas.", "en": "All 7 points were fixed. 2 small items remain." }
+      },
+      {
+        "date": "",
+        "title": { "pt": "Próximo: aprovação formal", "en": "Next: formal approval" },
+        "text": { "pt": "Depois da aprovação, o gestor abre a próxima demanda.", "en": "After approval, the manager opens the next ticket." },
+        "pending": true
+      }
+    ],
+    "pipeline": [
+      { "title": { "pt": "BrasilAPI", "en": "BrasilAPI" }, "text": { "pt": "feriados 2025–2027", "en": "holidays 2025–2027" } },
+      { "title": { "pt": "Python", "en": "Python" }, "text": { "pt": "valida antes de gravar", "en": "validates before writing" } },
+      { "title": { "pt": "PostgreSQL", "en": "PostgreSQL" }, "text": { "pt": "42 linhas, carga idempotente", "en": "42 rows, idempotent load" } }
+    ]
+  }
+}

@@ -31,8 +31,8 @@
     "en": "Open to opportunities in Data"
   },
   "bio": {
-    "pt": "Analista de Migração & Dados na Omnismart, remoto em São Paulo/SP. Comecei no Suporte N1, evoluí para o Suporte N2 e hoje lidero o processo de migração de clientes do PABX legado para uma nova plataforma — do levantamento de requisitos até a virada de chave. No caminho, construí um sistema interno de controle de migrações com PostgreSQL, Python e Streamlit, e passei a transformar dados operacionais em dashboards estratégicos no Power BI. Formado em Ciência da Computação e cursando pós-graduação em Big Data & Inteligência Analítica, meu objetivo é crescer em Engenharia de Dados.",
-    "en": "Data Migration Analyst at Omnismart, remote from São Paulo, Brazil. I started in Tier 1 Support, grew into Tier 2, and now lead the process of migrating customers from a legacy PABX to a new platform — from requirements gathering to cutover. Along the way, I built an internal migration tracking system with PostgreSQL, Python and Streamlit, and started turning operational data into strategic Power BI dashboards. I hold a degree in Computer Science and I'm pursuing a postgraduate degree in Big Data & Analytics Intelligence, aiming to grow into Data Engineering."
+    "pt": "Analista de Migração & Dados na Omnismart, remoto em São Paulo/SP. Comecei no Suporte N1, evoluí para o Suporte N2 e hoje lidero o processo de migração de clientes do PABX legado para uma nova plataforma — do levantamento de requisitos até a virada de chave. No caminho, construí um sistema interno de controle de migrações com PostgreSQL, Python e Streamlit e passei a transformar dados operacionais em indicadores no Power BI. Formado em Ciência da Computação e cursando pós-graduação em Big Data & Inteligência Analítica, estudo modelagem dimensional, arquitetura medallion, Airflow e AWS, e treino a rotina de engenheiro de dados júnior em um projeto simulado. Meu objetivo é crescer em Engenharia de Dados.",
+    "en": "Data Migration Analyst at Omnismart, remote from São Paulo, Brazil. I started in Tier 1 Support, grew into Tier 2, and now lead the process of migrating customers from a legacy PABX to a new platform — from requirements gathering to cutover. Along the way, I built an internal migration tracking system with PostgreSQL, Python and Streamlit and started turning operational data into Power BI indicators. I hold a degree in Computer Science and I'm pursuing a postgraduate degree in Big Data & Analytics Intelligence; I study dimensional modeling, medallion architecture, Airflow and AWS, and I practice the junior data engineer routine in a simulated project. My goal is to grow into Data Engineering."
   },
   "experience": [
     {
@@ -139,28 +139,258 @@
   ],
   "certificates": [
     {
-      "title": { "pt": "SQL Impressionador", "en": "SQL Impressionador (Advanced SQL, 92h)" },
+      "title": {
+        "pt": "SQL Impressionador",
+        "en": "SQL Impressionador (Advanced SQL, 92h)"
+      },
       "issuer": "Hashtag Treinamentos",
-      "date": { "pt": "jun/2026", "en": "Jun 2026" },
+      "date": {
+        "pt": "jun/2026",
+        "en": "Jun 2026"
+      },
       "url": "/certificados/sql.pdf"
     },
     {
-      "title": { "pt": "Git e GitHub", "en": "Git and GitHub" },
+      "title": {
+        "pt": "Git e GitHub",
+        "en": "Git and GitHub"
+      },
       "issuer": "Hashtag Treinamentos",
-      "date": { "pt": "jun/2026", "en": "Jun 2026" },
+      "date": {
+        "pt": "jun/2026",
+        "en": "Jun 2026"
+      },
       "url": "/certificados/git-github.pdf"
     },
     {
-      "title": { "pt": "Scrum Fundamentals Certified (SFC)", "en": "Scrum Fundamentals Certified (SFC)" },
+      "title": {
+        "pt": "Scrum Fundamentals Certified (SFC)",
+        "en": "Scrum Fundamentals Certified (SFC)"
+      },
       "issuer": "SCRUMstudy",
-      "date": { "pt": "nov/2023", "en": "Nov 2023" },
+      "date": {
+        "pt": "nov/2023",
+        "en": "Nov 2023"
+      },
       "url": "/certificados/scrum.pdf"
     }
   ],
-  "stack": {
-    "languages": ["Python", "SQL"],
-    "dataCloud": ["PostgreSQL", "BigQuery", "dbt", "pandas", "Google Cloud", "Jupyter"],
-    "bi": ["Power BI", "Streamlit"],
-    "tools": ["GitHub Actions", "Git", "Linux", "VoIP/PABX"]
-  }
+  "headline": {
+    "pt": "Transformo dados espalhados em informação confiável para decisões de negócio.",
+    "en": "I turn scattered data into reliable information for business decisions."
+  },
+  "summary": {
+    "title": {
+      "pt": "Em 30 segundos",
+      "en": "In 30 seconds"
+    },
+    "subtitle": {
+      "pt": "O essencial sobre mim, sem jargão técnico.",
+      "en": "The essentials about me, no technical jargon."
+    },
+    "cards": [
+      {
+        "icon": "database",
+        "title": {
+          "pt": "O que eu faço",
+          "en": "What I do"
+        },
+        "text": {
+          "pt": "Construo \"esteiras\" automáticas de dados: elas buscam informação em várias fontes, organizam, conferem a qualidade e entregam tudo pronto para análise. Assim, quem decide trabalha com números confiáveis.",
+          "en": "I build automated data \"assembly lines\": they collect information from several sources, organize it, check its quality and deliver it ready for analysis. That way, decision-makers work with reliable numbers."
+        }
+      },
+      {
+        "icon": "users",
+        "title": {
+          "pt": "Como eu trabalho",
+          "en": "How I work"
+        },
+        "text": {
+          "pt": "Automação, testes e documentação em tudo que entrego. Venho de suporte e migração de sistemas, então sei ouvir quem usa o dado e traduzir a necessidade do negócio em uma solução técnica.",
+          "en": "Automation, tests and documentation in everything I deliver. I come from support and systems migration, so I know how to listen to the people who use the data and turn business needs into a technical solution."
+        }
+      },
+      {
+        "icon": "target",
+        "title": {
+          "pt": "O que eu busco",
+          "en": "What I'm looking for"
+        },
+        "text": {
+          "pt": "Minha primeira posição como Engenheiro de Dados: um time onde eu possa aplicar o que já construí e continuar crescendo com profissionais mais experientes.",
+          "en": "My first position as a Data Engineer: a team where I can apply what I've already built and keep growing alongside more experienced professionals."
+        }
+      }
+    ]
+  },
+  "goal": {
+    "label": {
+      "pt": "Engenharia de Dados",
+      "en": "Data Engineering"
+    },
+    "note": {
+      "pt": "próximo passo",
+      "en": "next step"
+    }
+  },
+  "skills": [
+    {
+      "id": "modeling",
+      "title": {
+        "pt": "Modelagem & Arquitetura de Dados",
+        "en": "Data Modeling & Architecture"
+      },
+      "items": [
+        {
+          "name": "Modelagem dimensional",
+          "en": "Dimensional modeling",
+          "level": "strong",
+          "aliases": [
+            "Star Schema"
+          ]
+        },
+        {
+          "name": "Star Schema"
+        },
+        {
+          "name": "Snowflake Schema"
+        },
+        {
+          "name": "Arquitetura Medallion",
+          "en": "Medallion architecture"
+        },
+        {
+          "name": "Dados não estruturados",
+          "en": "Unstructured data"
+        }
+      ]
+    },
+    {
+      "id": "languages",
+      "title": {
+        "pt": "Linguagens & Bancos de Dados",
+        "en": "Languages & Databases"
+      },
+      "items": [
+        {
+          "name": "SQL",
+          "level": "advanced"
+        },
+        {
+          "name": "Python"
+        },
+        {
+          "name": "PostgreSQL"
+        },
+        {
+          "name": "SQLAlchemy"
+        },
+        {
+          "name": "pandas"
+        },
+        {
+          "name": "NoSQL"
+        },
+        {
+          "name": "MongoDB"
+        }
+      ]
+    },
+    {
+      "id": "pipelines",
+      "title": {
+        "pt": "Pipelines & Orquestração",
+        "en": "Pipelines & Orchestration"
+      },
+      "items": [
+        {
+          "name": "Airflow"
+        },
+        {
+          "name": "Workflows"
+        },
+        {
+          "name": "dbt",
+          "aliases": [
+            "dbt Core"
+          ]
+        },
+        {
+          "name": "Docker"
+        },
+        {
+          "name": "GitHub Actions"
+        },
+        {
+          "name": "Git"
+        },
+        {
+          "name": "Linux"
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": {
+        "pt": "Cloud & Data Warehouse",
+        "en": "Cloud & Data Warehouse"
+      },
+      "items": [
+        {
+          "name": "BigQuery"
+        },
+        {
+          "name": "Google Cloud",
+          "aliases": [
+            "BigQuery"
+          ]
+        },
+        {
+          "name": "AWS S3"
+        },
+        {
+          "name": "AWS EC2"
+        },
+        {
+          "name": "Redshift"
+        }
+      ]
+    },
+    {
+      "id": "bi",
+      "title": {
+        "pt": "BI & Entrega",
+        "en": "BI & Delivery"
+      },
+      "items": [
+        {
+          "name": "Power BI",
+          "level": "basic"
+        },
+        {
+          "name": "Streamlit"
+        },
+        {
+          "name": "Jupyter"
+        }
+      ]
+    },
+    {
+      "id": "ways",
+      "title": {
+        "pt": "Método & Domínio",
+        "en": "Method & Domain"
+      },
+      "items": [
+        {
+          "name": "Metodologias ágeis",
+          "en": "Agile methodologies"
+        },
+        {
+          "name": "VoIP/PABX"
+        }
+      ]
+    }
+  ]
 }

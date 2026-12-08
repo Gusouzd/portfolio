@@ -51,10 +51,10 @@ const centerY = boxY + boxHeight / 2;
           height={boxHeight}
           rx="12"
           fill="none"
-          stroke={i % 2 === 0 ? '#38bdf8' : '#a78bfa'}
           stroke-width="1.5"
+          style={`stroke:${i % 2 === 0 ? 'var(--color-cyan)' : 'var(--color-violet)'}`}
         />
-        <text x={x + boxWidth / 2} text-anchor="middle" font-size="11" fill="#e6edf7">
+        <text x={x + boxWidth / 2} text-anchor="middle" font-size="11" style="fill:var(--color-ink)">
           {step.lines.map((line, li) => (
             <tspan x={x + boxWidth / 2} y={firstLineY + li * lineHeight}>{line}</tspan>
           ))}
@@ -65,8 +65,8 @@ const centerY = boxY + boxHeight / 2;
             y1={centerY}
             x2={x + boxWidth + gap}
             y2={centerY}
-            stroke="#94a3b8"
             stroke-width="1.5"
+            style="stroke:var(--color-ink-muted)"
             marker-end="url(#arrowhead)"
           />
         )}
@@ -75,7 +75,7 @@ const centerY = boxY + boxHeight / 2;
   })}
   <defs>
     <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <path d="M0,0 L8,4 L0,8 Z" fill="#94a3b8" />
+      <path d="M0,0 L8,4 L0,8 Z" style="fill:var(--color-ink-muted)" />
     </marker>
   </defs>
 </svg>

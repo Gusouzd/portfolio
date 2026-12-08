@@ -1,0 +1,76 @@
+---
+import { useTranslations, pick } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import profile from '../data/profile.json';
+import SectionHeader from './SectionHeader.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// profile.experience está do mais recente para o mais antigo; a trilha visual vai do mais antigo ao objetivo.
+const steps = [...profile.experience].reverse().map((job, i, arr) => ({
+  label: pick(job.role, lang),
+  period: pick(job.period, lang),
+  current: i === arr.length - 1,
+  goal: false,
+}));
+steps.push({ label: pick(profile.goal.label, lang), period: pick(profile.goal.note, lang), current: false, goal: true });
+---
+
+<section id="trajetoria" class="px-6 py-20">
+  <div class="mx-auto max-w-6xl">
+    <SectionHeader eyebrow={`// ${t('nav.journey').toLowerCase()}`} title={t('journey.title')} subtitle={t('journey.subtitle')} />
+
+    <ol class="grid gap-4 md:grid-cols-4">
+      {steps.map((s, i) => (
+        <li
+          class:list={[
+            'reveal relative rounded-2xl p-5',
+            s.goal ? 'border border-dashed border-[var(--color-violet)]/70 bg-[var(--color-violet)]/5' : 'glass',
+            s.current && 'border-[var(--color-cyan)]/60',
+          ]}
+          style={`transition-delay:${i * 90}ms`}
+        >
+          <span
+            class:list={[
+              'flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold',
+              s.goal ? 'border border-dashed border-[var(--color-violet)] text-[var(--color-violet)]' : 'bg-gradient-to-br from-[var(--color-cyan)] to-[var(--color-violet)] text-[var(--on-accent)]',
+            ]}
+          >{s.goal ? '★' : i + 1}</span>
+          <p class="mt-3 font-display text-lg font-semibold leading-snug">{s.label}</p>
+          <p class="mt-1 font-mono text-xs text-[var(--color-ink-muted)]">{s.period}</p>
+          {s.current && <span class="mt-3 inline-block rounded-full bg-[var(--color-cyan)]/15 px-2.5 py-0.5 text-xs font-medium text-[var(--color-cyan)]">{t('journey.now')}</span>}
+          {i < steps.length - 1 && (
+            <span aria-hidden="true" class="absolute -right-3 top-1/2 z-10 hidden -translate-y-1/2 text-[var(--color-violet)] md:block">→</span>
+          )}
+        </li>
+      ))}
+    </ol>
+
+    <p class="reveal mt-10 max-w-3xl leading-relaxed text-[var(--color-ink-muted)]">{pick(profile.bio, lang)}</p>
+
+    <h3 class="reveal mt-14 font-display text-xl font-semibold">{t('journey.details')}</h3>
+    <ol class="mt-6 max-w-3xl space-y-10 border-l border-[var(--color-border)] pl-8">
+      {profile.experience.map((job) => (
+        <li class="reveal relative">
+          <span class="absolute -left-[41px] top-1.5 h-3 w-3 rounded-full bg-gradient-to-br from-[var(--color-cyan)] to-[var(--color-violet)]"></span>
+          <p class="font-mono text-xs text-[var(--color-cyan)]">{pick(job.period, lang)}</p>
+          <h4 class="mt-1 font-display text-lg font-semibold">{pick(job.role, lang)} · {job.company}</h4>
+          <p class="text-sm text-[var(--color-ink-muted)]">{pick(job.location, lang)}</p>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+            {job.highlights[lang].map((h) => (
+              <li class="flex gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-violet)]"></span>
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

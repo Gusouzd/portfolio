@@ -1,0 +1,244 @@
+---
+import dash from '../data/dashboards.json';
+import snapshotJson from '../data/bcb-snapshot.json';
+import { renderBcbHtml, snapshotDateLabel, type Snapshot } from '../lib/bcb-view';
+import { useTranslations, localizePath, pick, locale } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import SectionHeader from './SectionHeader.astro';
+import DashPanel from './DashPanel.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const loc = locale(lang);
+
+// --- Banco Central ---
+const snapshot = snapshotJson as Snapshot;
+const cardsHtml = renderBcbHtml(snapshot, lang);
+const dateLabel = snapshotDateLabel(snapshot, lang);
+
+// --- Olist ---
+const money = (n: number) => n.toLocaleString(loc, { style: 'currency', currency: 'BRL' });
+const num = (n: number) => n.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const maxTicket = Math.max(...dash.olist.methods.map((m) => m.ticket));
+const mixColor: Record<string, string> = {
+  cyan: 'var(--color-cyan)',
+  violet: 'var(--color-violet)',
+  muted: 'color-mix(in srgb, var(--color-ink-muted) 55%, transparent)',
+};
+
+// --- Rotina ---
+const rotinaDate = new Date(`${dash.rotina.updatedAt}T12:00:00`).toLocaleDateString(loc, {
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+});
+const project = (slug: string) => localizePath(`/projetos/${slug}`, lang);
+---
+
+<section id="dados" class="relative px-6 py-20">
+  <div class="orb -left-32 top-1/3 h-96 w-96" style="background:var(--color-violet)" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-6xl">
+    <SectionHeader eyebrow={`// ${t('nav.dashboards').toLowerCase()}`} title={t('dash.title')} subtitle={t('dash.subtitle')} />
+
+    <div class="space-y-6">
+      <!-- 1. Banco Central -->
+      <DashPanel
+        tag="bcb-indicadores-pipeline · SGS API"
+        title={t('dash.bcb.title')}
+        subtitle={t('dash.bcb.subtitle')}
+        projectHref={project('bcb-indicadores-pipeline')}
+        openLabel={t('dash.openProject')}
+      >
+        <span slot="status" class="chip">
+          <span id="bcb-dot" class="h-2 w-2 rounded-full bg-[var(--color-ink-muted)]"></span>
+          <span
+            id="bcb-status-text"
+            data-updating={t('dash.updating')}
+            data-live={t('dash.live')}
+            data-locale={loc}
+          >{t('dash.snapshotOf')} {dateLabel}</span>
+        </span>
+
+        <div id="bcb-cards" data-lang={lang} class="grid gap-4 md:grid-cols-3" set:html={cardsHtml} />
+
+        <span slot="footer">{t('dash.bcb.source')}</span>
+      </DashPanel>
+
+      <!-- 2. Olist -->
+      <DashPanel
+        tag="olist-payments-analytics · marts"
+        title={t('dash.olist.title')}
+        subtitle={t('dash.olist.subtitle')}
+        projectHref={project('olist-payments-analytics')}
+        openLabel={t('dash.openProject')}
+      >
+        <div class="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+          <div>
+            <h4 class="font-display text-sm font-semibold uppercase tracking-wider text-[var(--color-ink-muted)]">{t('dash.olist.ticket')}</h4>
+            <ul class="mt-5 space-y-5">
+              {dash.olist.methods.map((m) => (
+                <li>
+                  <div class="flex items-baseline justify-between gap-3 text-sm">
+                    <span class="font-medium">{pick(m.name, lang)}</span>
+                    <span class="font-mono font-semibold">{money(m.ticket)}</span>
+                  </div>
+                  <div class="mt-1.5 h-3 overflow-hidden rounded-full bg-[var(--color-border)]/70">
+                    <div
+                      class="bar-fill h-full rounded-full bg-gradient-to-r from-[var(--color-cyan)] to-[var(--color-violet)]"
+                      style={`--w:${((m.ticket / maxTicket) * 100).toFixed(1)}%`}
+                    ></div>
+                  </div>
+                  <p class="mt-1 text-xs text-[var(--color-ink-muted)]">
+                    {m.installments > 1 ? `${num(m.installments)} ${t('dash.olist.installments')}` : t('dash.olist.upfront')}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="flex flex-col">
+            <h4 class="font-display text-sm font-semibold uppercase tracking-wider text-[var(--color-ink-muted)]">{t('dash.olist.mix')}</h4>
+            <div class="mt-5 flex h-7 overflow-hidden rounded-full bg-[var(--color-border)]/70" role="img" aria-label={t('dash.olist.mix')}>
+              {dash.olist.mix.map((s) => (
+                <div class="bar-fill h-full" style={`--w:${s.share}%;background:${mixColor[s.color]}`}></div>
+              ))}
+            </div>
+            <ul class="mt-4 space-y-2 text-sm">
+              {dash.olist.mix.map((s) => (
+                <li class="flex items-center gap-2">
+                  <span class="h-3 w-3 rounded-full" style={`background:${mixColor[s.color]}`}></span>
+                  <span class="flex-1">{pick(s.name, lang)}</span>
+                  <span class="font-mono font-semibold">{s.label}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="mt-2 text-xs text-[var(--color-ink-muted)]">{t('dash.olist.approx')}</p>
+
+            <div class="mt-auto pt-6">
+              <div class="rounded-2xl border border-[var(--color-violet)]/40 bg-[var(--color-violet)]/10 p-4">
+                <p class="eyebrow !text-[var(--color-violet)]">{t('dash.olist.fun')}</p>
+                <p class="mt-2 flex items-baseline gap-3">
+                  <span class="font-display text-4xl font-bold gradient-text">{dash.olist.funFact.value}</span>
+                  <span class="text-sm leading-snug text-[var(--color-ink-muted)]">{pick(dash.olist.funFact.text, lang)}</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <span slot="footer">
+          <a href={dash.olist.source} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--color-cyan)]">github.com/Gusouzd/olist-payments-analytics ↗</a>
+        </span>
+      </DashPanel>
+
+      <!-- 3. Rotina de Engenharia de Dados -->
+      <DashPanel
+        tag="rotina-engenharia-dados · DE-001"
+        title={t('dash.rotina.title')}
+        subtitle={t('dash.rotina.subtitle')}
+        projectHref={project('rotina-engenharia-dados')}
+        openLabel={t('dash.openProject')}
+      >
+        <h4 class="font-display text-sm font-semibold uppercase tracking-wider text-[var(--color-ink-muted)]">{t('dash.rotina.board')}</h4>
+        <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+          {dash.rotina.board.map((col) => (
+            <div>
+              <div class="mb-2 flex items-center justify-between text-xs font-semibold">
+                <span>{pick(col.column, lang)}</span>
+                <span class="chip !px-2 !py-0">{col.tickets.length}</span>
+              </div>
+              <div class="min-h-[7.5rem] space-y-2 rounded-2xl border border-dashed border-[var(--color-border)] p-2">
+                {col.tickets.length === 0 && (
+                  <p class="pt-8 text-center text-[11px] text-[var(--color-ink-muted)]/70">{t('dash.rotina.empty')}</p>
+                )}
+                {col.tickets.map((ticket) => (
+                  <div class="rounded-xl border border-[var(--color-cyan)]/50 bg-[var(--color-cyan)]/10 p-3">
+                    <span class="font-mono text-xs font-semibold text-[var(--color-cyan)]">{ticket.id}</span>
+                    <p class="mt-1 text-xs font-medium leading-snug">{pick(ticket.title, lang)}</p>
+                    <p class="mt-2 text-[11px] text-[var(--color-ink-muted)]">{pick(ticket.level, lang)} · {t('dash.rotina.sla')} {ticket.sla}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-10 grid gap-10 lg:grid-cols-2">
+          <div>
+            <h4 class="font-display text-sm font-semibold uppercase tracking-wider text-[var(--color-ink-muted)]">{t('dash.rotina.history')}</h4>
+            <ol class="mt-5 space-y-5 border-l border-[var(--color-border)] pl-6">
+              {dash.rotina.timeline.map((step) => (
+                <li class="relative">
+                  <span
+                    class:list={[
+                      'absolute -left-[31px] top-1 h-3 w-3 rounded-full',
+                      step.pending ? 'border-2 border-dashed border-[var(--color-ink-muted)] bg-[var(--color-bg)]' : 'bg-gradient-to-br from-[var(--color-cyan)] to-[var(--color-violet)]',
+                    ]}
+                  ></span>
+                  <p class="text-sm font-semibold">
+                    {step.date && <span class="mr-2 font-mono text-xs font-normal text-[var(--color-cyan)]">{step.date}</span>}{pick(step.title, lang)}
+                  </p>
+                  <p class="mt-0.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">{pick(step.text, lang)}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div>
+            <h4 class="font-display text-sm font-semibold uppercase tracking-wider text-[var(--color-ink-muted)]">{t('dash.rotina.pipeline')}</h4>
+            <ol class="mt-5 flex flex-col gap-2 sm:flex-row sm:items-stretch">
+              {dash.rotina.pipeline.map((node, i) => (
+                <>
+                  <li class="flex-1 rounded-2xl border border-[var(--color-cyan)]/35 bg-[var(--color-cyan)]/5 p-4">
+                    <p class="font-display text-base font-semibold">{pick(node.title, lang)}</p>
+                    <p class="mt-1 text-xs text-[var(--color-ink-muted)]">{pick(node.text, lang)}</p>
+                  </li>
+                  {i < dash.rotina.pipeline.length - 1 && (
+                    <li aria-hidden="true" class="self-center text-[var(--color-violet)]"><span class="inline-block rotate-90 sm:rotate-0">→</span></li>
+                  )}
+                </>
+              ))}
+            </ol>
+          </div>
+        </div>
+
+        <span slot="footer">
+          {t('dash.rotina.updated')} {rotinaDate} ·
+          <a href={dash.rotina.source} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--color-cyan)]">github.com/Gusouzd/rotina-engenharia-dados ↗</a>
+        </span>
+      </DashPanel>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { fetchLiveSnapshot } from '../lib/bcb-client';
+  import { renderBcbHtml } from '../lib/bcb-view';
+
+  const cards = document.getElementById('bcb-cards');
+  const text = document.getElementById('bcb-status-text');
+  const dot = document.getElementById('bcb-dot');
+
+  if (cards && text && dot) {
+    const lang = cards.dataset.lang === 'en' ? 'en' : 'pt';
+    const loc = text.dataset.locale ?? 'pt-BR';
+    const base = text.textContent ?? '';
+    text.textContent = `${base} · ${text.dataset.updating ?? ''}`;
+
+    fetchLiveSnapshot()
+      .then((snap) => {
+        cards.innerHTML = renderBcbHtml(snap, lang);
+        const time = new Date().toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
+        text.textContent = `${text.dataset.live ?? ''} · ${time}`;
+        dot.style.background = 'var(--color-ok)';
+        dot.classList.add('live-dot');
+      })
+      .catch(() => {
+        text.textContent = base;
+      });
+  }
+</script>

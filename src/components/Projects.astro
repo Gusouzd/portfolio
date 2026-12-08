@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { useTranslations } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 import ProjectCard from './ProjectCard.astro';
+import SectionHeader from './SectionHeader.astro';
 
 interface Props {
   lang: Lang;
@@ -12,74 +13,80 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const allProjects = await getCollection('projects');
-const featured = allProjects
-  .filter((p) => p.data.featured)
-  .sort((a, b) => a.data.order - b.data.order);
-const legacy = allProjects
-  .filter((p) => !p.data.featured)
-  .sort((a, b) => a.data.order - b.data.order);
+const byOrder = (a: (typeof allProjects)[number], b: (typeof allProjects)[number]) => a.data.order - b.data.order;
+const featured = allProjects.filter((p) => p.data.featured).sort(byOrder);
+const legacy = allProjects.filter((p) => !p.data.featured).sort(byOrder);
 
-const stackSet = new Set<string>();
-featured.forEach((p) => p.data.stack.forEach((s) => stackSet.add(s)));
-const stacks = Array.from(stackSet).sort();
+// Filtro: só tecnologias que aparecem em mais de um projeto em destaque
+const counts = new Map<string, number>();
+featured.forEach((p) => p.data.stack.forEach((s) => counts.set(s, (counts.get(s) ?? 0) + 1)));
+const filters = [...counts.entries()]
+  .filter(([, n]) => n >= 2)
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .map(([name]) => name);
 ---
 
 <section id="projetos" class="px-6 py-20">
   <div class="mx-auto max-w-6xl">
-    <h2 class="reveal font-display text-2xl font-semibold sm:text-3xl">{t('projects.title')}</h2>
+    <SectionHeader eyebrow={`// ${t('nav.projects').toLowerCase()}`} title={t('projects.title')} subtitle={t('projects.subtitle')} />
 
-    <div class="mt-6 flex flex-wrap gap-2" id="stack-filters">
-      <button type="button" data-filter="all" class="filter-btn is-active rounded-full border border-[var(--color-cyan)] bg-[var(--color-cyan)]/10 px-3 py-1 text-xs font-medium text-[var(--color-cyan)]">
-        {t('projects.filterAll')}
-      </button>
-      {stacks.map((s) => (
-        <button type="button" data-filter={s.toLowerCase()} class="filter-btn rounded-full border border-[var(--color-border)] px-3 py-1 text-xs font-medium text-[var(--color-ink-muted)] hover:border-[var(--color-cyan)]">
-          {s}
-        </button>
-      ))}
-    </div>
+    {filters.length > 0 && (
+      <div class="mb-8 flex flex-wrap items-center gap-2" role="group" aria-label={t('projects.filterLabel')}>
+        <button type="button" data-filter="all" class="filter-btn is-active">{t('projects.filterAll')}</button>
+        {filters.map((name) => (
+          <button type="button" data-filter={name.toLowerCase()} class="filter-btn">{name}</button>
+        ))}
+      </div>
+    )}
 
-    <div id="project-grid" class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {featured.map((project) => (
-        <ProjectCard project={project} lang={lang} />
-      ))}
+    <div id="project-grid" class="grid gap-6 lg:grid-cols-2">
+      {featured.map((project, i) => <ProjectCard project={project} lang={lang} delay={(i % 2) * 90} />)}
     </div>
 
     {legacy.length > 0 && (
-      <div class="mt-16">
-        <h3 class="reveal font-display text-xl font-semibold text-[var(--color-ink-muted)]">{t('projects.legacyTitle')}</h3>
-        <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {legacy.map((project) => (
-            <ProjectCard project={project} lang={lang} />
-          ))}
+      <div class="mt-20">
+        <h3 class="reveal font-display text-xl font-semibold">{t('projects.legacyTitle')}</h3>
+        <p class="reveal mt-1 text-sm text-[var(--color-ink-muted)]">{t('projects.legacySubtitle')}</p>
+        <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {legacy.map((project, i) => <ProjectCard project={project} lang={lang} compact delay={i * 70} />)}
         </div>
       </div>
     )}
   </div>
 </section>
 
+<style>
+  .filter-btn {
+    border-radius: 9999px;
+    border: 1px solid var(--color-border);
+    padding: 0.35rem 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-ink-muted);
+    transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+  }
+  .filter-btn:hover {
+    border-color: var(--color-cyan);
+    color: var(--color-cyan);
+  }
+  .filter-btn.is-active {
+    border-color: var(--color-cyan);
+    color: var(--color-cyan);
+    background: color-mix(in srgb, var(--color-cyan) 12%, transparent);
+  }
+</style>
+
 <script is:inline>
   (function () {
-    var buttons = document.querySelectorAll('#stack-filters .filter-btn');
-    var cards = document.querySelectorAll('#project-grid article');
-
+    var buttons = document.querySelectorAll('.filter-btn');
+    var cards = document.querySelectorAll('#project-grid > article');
     buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        buttons.forEach(function (b) {
-          b.classList.remove('is-active', 'border-[var(--color-cyan)]', 'bg-[var(--color-cyan)]/10', 'text-[var(--color-cyan)]');
-          b.classList.add('border-[var(--color-border)]', 'text-[var(--color-ink-muted)]');
-        });
-        btn.classList.add('is-active', 'border-[var(--color-cyan)]', 'bg-[var(--color-cyan)]/10', 'text-[var(--color-cyan)]');
-        btn.classList.remove('border-[var(--color-border)]', 'text-[var(--color-ink-muted)]');
-
+        buttons.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
         var filter = btn.getAttribute('data-filter');
         cards.forEach(function (card) {
-          if (filter === 'all') {
-            card.style.display = '';
-            return;
-          }
-          var stackAttr = card.getAttribute('data-stack') || '';
-          card.style.display = stackAttr.indexOf(filter) !== -1 ? '' : 'none';
+          var stack = card.getAttribute('data-stack') || '';
+          card.style.display = filter === 'all' || stack.indexOf('|' + filter + '|') !== -1 ? '' : 'none';
         });
       });
     });

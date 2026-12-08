@@ -1,4 +1,4 @@
-import { ui, defaultLang, type Lang } from './ui';
+import { ui, defaultLang, type Lang, type UiKey } from './ui';
 
 export function getLangFromUrl(url: URL): Lang {
   const [, first] = url.pathname.split('/');
@@ -7,12 +7,20 @@ export function getLangFromUrl(url: URL): Lang {
 }
 
 export function useTranslations(lang: Lang) {
-  return function t(key: keyof typeof ui[typeof defaultLang]): string {
+  return function t(key: UiKey): string {
     return ui[lang][key] ?? ui[defaultLang][key];
   };
 }
 
 export function localizePath(path: string, lang: Lang): string {
   if (lang === defaultLang) return path;
-  return `/${lang}${path}`;
+  return path === '/' ? `/${lang}/` : `/${lang}${path}`;
+}
+
+export function pick<T>(value: { pt: T; en: T }, lang: Lang): T {
+  return value[lang];
+}
+
+export function locale(lang: Lang): string {
+  return lang === 'pt' ? 'pt-BR' : 'en-US';
 }
